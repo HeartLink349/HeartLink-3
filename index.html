@@ -9,19 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
-    /* ========================================================================
-       DESIGN TOKENS: Midnight Navy • Champagne Gold • Warm White • Soft Pink
-       ======================================================================== */
     :root {
       --navy-deep: #070C1B;
       --navy: #0D152C;
-      --navy-mid: #142042;
       --gold-light: #F5E3C3;
       --gold: #DFC08E;
       --gold-deep: #B9935C;
       --warm-white: #FAF6F0;
-      --warm-white-muted: rgba(250, 246, 240, 0.78);
-      --warm-white-soft: rgba(250, 246, 240, 0.56);
       --pink-bg-1: #FFF5F8;
       --pink-bg-2: #FCE4EC;
       --pink-bg-3: #F7D2DF;
@@ -30,15 +24,14 @@
       --pink-ink: #4A2835;
       --pink-muted: #7C5161;
 
-      --glass-pink-bg: rgba(255, 255, 255, 0.68);
-      --glass-pink-bg-strong: rgba(255, 255, 255, 0.84);
-      --glass-pink-border: rgba(255, 255, 255, 0.92);
-      --glass-pink-ring: rgba(226, 136, 167, 0.24);
-      --glass-blur: blur(20px) saturate(155%);
+      --glass-pink-bg: rgba(255, 255, 255, 0.78);
+      --glass-pink-bg-strong: rgba(255, 255, 255, 0.88);
+      --glass-pink-border: rgba(255, 255, 255, 0.96);
+      --glass-blur: blur(18px) saturate(150%);
       --glass-pink-shadow:
-        0 16px 38px rgba(176, 104, 130, 0.16),
-        0 4px 12px rgba(176, 104, 130, 0.08),
-        0 0 0 1px rgba(226, 136, 167, 0.18);
+        0 14px 34px rgba(176, 104, 130, 0.18),
+        0 4px 12px rgba(176, 104, 130, 0.09),
+        0 0 0 1px rgba(226, 136, 167, 0.24);
 
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --font-ar: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -81,6 +74,27 @@
     img { max-width: 100%; display: block; }
     button, input { font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
     button { cursor: pointer; }
+
+    /* ========================================================================
+       FIXED PINK BACKGROUND LAYER (Outside transforms so it NEVER stretches)
+       ======================================================================== */
+    .pink-fixed-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s var(--ease);
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 86% 30%, rgba(226, 136, 167, 0.34) 0%, transparent 50%),
+        radial-gradient(circle at 20% 82%, rgba(245, 227, 195, 0.36) 0%, transparent 48%),
+        linear-gradient(165deg, #FCE4EC 0%, #F8D0DF 52%, #F3BECF 100%);
+    }
+
+    body.is-pink-theme .pink-fixed-bg {
+      opacity: 1;
+    }
 
     /* ========================================================================
        1. OPENING SEARCH SCREEN
@@ -415,7 +429,7 @@
     }
 
     /* ========================================================================
-       2. MAIN HERO SCREEN (Full-Screen Festive Video + محمد & فاطمة)
+       2. MAIN HERO SCREEN
        ======================================================================== */
     .hero-screen {
       position: fixed;
@@ -580,15 +594,11 @@
     .hero-glass-cta:hover {
       transform: translateY(-2px) scale(1.02);
       border-color: rgba(245, 227, 195, 0.72);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.68),
-        0 22px 44px rgba(0, 0, 0, 0.48),
-        0 0 30px rgba(223, 192, 142, 0.28);
     }
     .hero-glass-cta:active { transform: scale(0.96); }
 
     /* ========================================================================
-       2B. PASSWORD GATE MODAL (Soft-Pink Frosted Glass Lock)
+       2B. PASSWORD GATE MODAL
        ======================================================================== */
     .pass-modal {
       position: fixed;
@@ -601,12 +611,10 @@
       background:
         radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
         radial-gradient(circle at 80% 82%, rgba(232, 155, 181, 0.42) 0%, transparent 50%),
-        linear-gradient(155deg, rgba(255, 245, 248, 0.94) 0%, rgba(252, 228, 236, 0.96) 52%, rgba(247, 210, 223, 0.96) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+        linear-gradient(155deg, rgba(255, 245, 248, 0.96) 0%, rgba(252, 228, 236, 0.98) 52%, rgba(247, 210, 223, 0.98) 100%);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
     }
 
     .pass-modal.is-open {
@@ -624,10 +632,8 @@
       width: min(390px, 100%);
       padding: 2.1rem 1.5rem 1.85rem;
       border-radius: 30px;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
-      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.98);
       box-shadow:
         0 24px 56px rgba(176, 104, 130, 0.24),
         0 4px 16px rgba(196, 99, 133, 0.12),
@@ -693,8 +699,8 @@
       height: 54px;
       padding: 0 1.2rem;
       border-radius: 18px;
-      border: 1.5px solid rgba(226, 136, 167, 0.38);
-      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(226, 136, 167, 0.42);
+      background: #FFFFFF;
       color: var(--pink-ink);
       font-size: 1.05rem;
       font-weight: 500;
@@ -741,27 +747,21 @@
     }
 
     /* ========================================================================
-       3-7. MAIN CONTENT EXPERIENCE — SOFT PINK MOBILE-ONLY GLASS DESIGN
+       3-7. MAIN CONTENT PAGE
        ======================================================================== */
     .content-page {
       position: relative;
+      z-index: 2;
       min-height: 100svh;
       color: var(--pink-ink);
-      background:
-        radial-gradient(circle at 14% 8%, rgba(255, 255, 255, 0.88) 0%, transparent 42%),
-        radial-gradient(circle at 86% 26%, rgba(232, 155, 181, 0.34) 0%, transparent 48%),
-        radial-gradient(circle at 18% 54%, rgba(245, 227, 195, 0.38) 0%, transparent 46%),
-        radial-gradient(circle at 84% 78%, rgba(232, 155, 181, 0.32) 0%, transparent 50%),
-        linear-gradient(170deg, var(--pink-bg-1) 0%, var(--pink-bg-2) 50%, var(--pink-bg-3) 100%);
+      background: transparent;
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+      transition: opacity 0.85s var(--ease);
       padding-bottom: max(5.6rem, env(safe-area-inset-bottom, 5.6rem));
     }
 
     .content-page.is-visible {
       opacity: 1;
-      transform: translateY(0);
     }
 
     .container {
@@ -803,15 +803,15 @@
     .reveal {
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity 0.64s var(--ease) var(--d, 0ms), transform 0.64s var(--ease) var(--d, 0ms);
+      transition: opacity 0.6s var(--ease) var(--d, 0ms), transform 0.6s var(--ease) var(--d, 0ms);
     }
     .reveal.in-view {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
-    .d-1 { --d: 65ms; }
-    .d-2 { --d: 130ms; }
-    .d-3 { --d: 195ms; }
+    .d-1 { --d: 60ms; }
+    .d-2 { --d: 120ms; }
+    .d-3 { --d: 180ms; }
 
     /* ========================================================================
        3. LIVE ELAPSED COUNTER
@@ -828,7 +828,7 @@
       background: var(--glass-pink-bg);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-pink-border);
+      border: 1.5px solid var(--glass-pink-border);
       box-shadow: var(--glass-pink-shadow);
       display: flex;
       flex-direction: column;
@@ -836,13 +836,6 @@
       justify-content: center;
       text-align: center;
       transition: transform 0.28s var(--ease), box-shadow 0.28s ease;
-    }
-
-    .counter-card:hover {
-      transform: translateY(-3px);
-      box-shadow:
-        0 20px 42px rgba(176, 104, 130, 0.22),
-        0 0 0 1px rgba(212, 120, 153, 0.32);
     }
 
     .counter-num {
@@ -867,7 +860,7 @@
     }
 
     /* ========================================================================
-       3B. CONNECTED MILESTONE ROADMAP (خريطة التواريخ المتوصلة تحت العداد)
+       3B. CONNECTED MILESTONE ROADMAP
        ======================================================================== */
     .roadmap-wrap {
       margin-top: 2.4rem;
@@ -890,7 +883,6 @@
       padding-inline-start: 2.35rem;
     }
 
-    /* Glowing vertical connecting line */
     .roadmap-track::before {
       content: "";
       position: absolute;
@@ -901,10 +893,10 @@
       border-radius: 999px;
       background: linear-gradient(
         180deg,
-        rgba(226, 136, 167, 0.35) 0%,
+        rgba(226, 136, 167, 0.45) 0%,
         #D47899 30%,
         #C46385 70%,
-        rgba(185, 147, 92, 0.6) 100%
+        rgba(185, 147, 92, 0.7) 100%
       );
       box-shadow: 0 0 12px rgba(212, 120, 153, 0.38);
     }
@@ -913,7 +905,6 @@
       position: relative;
     }
 
-    /* Connecting horizontal stem */
     .roadmap-item::before {
       content: "";
       position: absolute;
@@ -921,11 +912,10 @@
       inset-inline-start: -1.35rem;
       width: 1.35rem;
       height: 2px;
-      background: linear-gradient(90deg, rgba(212, 120, 153, 0.7), rgba(212, 120, 153, 0.25));
+      background: linear-gradient(90deg, rgba(212, 120, 153, 0.75), rgba(212, 120, 153, 0.25));
       transform: translateY(-50%);
     }
 
-    /* Glowing Milestone Node */
     .roadmap-node {
       position: absolute;
       top: 50%;
@@ -947,25 +937,18 @@
     }
 
     .roadmap-card {
-      padding: 1rem 1.15rem;
+      padding: 1rem 1.1rem;
       border-radius: 22px;
       background: var(--glass-pink-bg-strong);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-pink-border);
+      border: 1.5px solid var(--glass-pink-border);
       box-shadow: var(--glass-pink-shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
-      transition: transform 0.28s var(--ease), box-shadow 0.28s ease;
-    }
-
-    .roadmap-card:hover {
-      transform: translateX(-4px);
-      box-shadow:
-        0 20px 42px rgba(176, 104, 130, 0.22),
-        0 0 0 1px rgba(212, 120, 153, 0.34);
+      gap: 0.8rem;
+      transition: transform 0.28s var(--ease);
     }
 
     .roadmap-info {
@@ -990,8 +973,8 @@
       flex-shrink: 0;
       padding: 0.38rem 0.82rem;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(242, 178, 200, 0.28), rgba(245, 227, 195, 0.36));
-      border: 1px solid rgba(212, 120, 153, 0.34);
+      background: linear-gradient(135deg, rgba(242, 178, 200, 0.32), rgba(245, 227, 195, 0.42));
+      border: 1px solid rgba(212, 120, 153, 0.38);
       font-family: var(--font-display);
       font-size: 1.06rem;
       font-weight: 700;
@@ -1015,36 +998,30 @@
       background: var(--glass-pink-bg);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-pink-border);
+      border: 1.5px solid var(--glass-pink-border);
       box-shadow: var(--glass-pink-shadow);
       text-align: center;
       font-size: 1.04rem;
       font-weight: 500;
       line-height: 1.88;
       color: var(--pink-ink);
-      transition: transform 0.28s var(--ease), box-shadow 0.28s ease;
-    }
-
-    .promise-card:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        0 20px 42px rgba(176, 104, 130, 0.22),
-        0 0 0 1px rgba(212, 120, 153, 0.32);
     }
 
     /* ========================================================================
-       5. INTERACTIVE FLIP MESSAGE CARDS
+       5. INTERACTIVE FLIP MESSAGE CARDS (Mobile + WebView Bulletproof 3D)
        ======================================================================== */
     .messages-grid {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.05rem;
     }
 
     .flip-card {
+      display: block;
       width: 100%;
       height: 196px;
       perspective: 1100px;
+      -webkit-perspective: 1100px;
       background: transparent;
       border: 0;
       padding: 0;
@@ -1052,20 +1029,25 @@
     }
 
     .flip-card-inner {
+      display: block;
       position: relative;
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .flip-card.is-flipped .flip-card-inner {
       transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
     }
 
     .flip-face {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       border-radius: 24px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
@@ -1078,10 +1060,10 @@
     }
 
     .flip-face--front {
-      background: linear-gradient(150deg, rgba(255, 255, 255, 0.84) 0%, rgba(252, 228, 236, 0.78) 100%);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-pink-border);
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+      background: linear-gradient(150deg, #FFFFFF 0%, #FFEAF2 100%);
+      border: 1.5px solid rgba(212, 120, 153, 0.42);
       overflow: hidden;
     }
 
@@ -1090,7 +1072,7 @@
       content: "";
       position: absolute;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(226, 136, 167, 0.28), rgba(212, 120, 153, 0.14));
+      background: linear-gradient(180deg, rgba(226, 136, 167, 0.32), rgba(212, 120, 153, 0.16));
     }
     .flip-face--front::before {
       width: 18px;
@@ -1118,30 +1100,37 @@
       background: linear-gradient(135deg, #E896B3 0%, #CC6E90 100%);
       color: #FFFFFF;
       box-shadow: 0 12px 24px rgba(204, 110, 144, 0.34);
-      transition: transform 0.3s var(--ease);
     }
 
-    .flip-card:hover .gift-emblem {
-      transform: scale(1.06);
+    .flip-hint {
+      position: relative;
+      z-index: 2;
+      margin-top: 0.7rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--pink-muted);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 0.18rem 0.75rem;
+      border-radius: 999px;
     }
 
     .flip-face--back {
       transform: rotateY(180deg);
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 243, 247, 0.86) 100%);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid rgba(226, 136, 167, 0.42);
+      -webkit-transform: rotateY(180deg);
+      background: linear-gradient(155deg, #FFFFFF 0%, #FFF2F7 100%);
+      border: 1.5px solid rgba(212, 120, 153, 0.52);
     }
 
     .flip-message-text {
       font-family: var(--font-serif);
       font-size: 1.24rem;
+      font-weight: 700;
       line-height: 1.85;
       color: var(--pink-ink);
     }
 
     /* ========================================================================
-       6. PHOTOS GALLERY — VERTICAL STACK OF CHIC CARDS + EGYPTIAN CAPTIONS
+       6. PHOTOS GALLERY
        ======================================================================== */
     .photos-bento {
       display: flex;
@@ -1154,21 +1143,11 @@
       padding: 0.72rem 0.72rem 1.05rem;
       border-radius: 26px;
       background: var(--glass-pink-bg-strong);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-pink-border);
+      border: 1.5px solid var(--glass-pink-border);
       box-shadow: var(--glass-pink-shadow);
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
-      transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-3px);
-      box-shadow:
-        0 22px 46px rgba(176, 104, 130, 0.22),
-        0 0 0 1px rgba(212, 120, 153, 0.32);
     }
 
     .photo-tile {
@@ -1176,7 +1155,7 @@
       border-radius: 19px;
       overflow: hidden;
       background: #FFF9FB;
-      border: 1px solid rgba(226, 136, 167, 0.18);
+      border: 1px solid rgba(226, 136, 167, 0.2);
       padding: 0;
       width: 100%;
       display: block;
@@ -1186,11 +1165,6 @@
       width: 100%;
       height: auto;
       display: block;
-      transition: transform 0.65s var(--ease);
-    }
-
-    .photo-card:hover .photo-tile img {
-      transform: scale(1.02);
     }
 
     .photo-caption {
@@ -1216,7 +1190,7 @@
       position: fixed;
       inset: 0;
       z-index: 150;
-      background: rgba(44, 21, 31, 0.88);
+      background: rgba(44, 21, 31, 0.9);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       display: flex;
@@ -1266,8 +1240,6 @@
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.34);
       background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       color: #FFFFFF;
       font-size: 1.45rem;
       display: grid;
@@ -1287,14 +1259,10 @@
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.34);
       background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       color: #FFF5F8;
       display: grid;
       place-items: center;
-      transition: transform 0.22s var(--ease), background-color 0.22s ease;
     }
-    .lightbox-nav-btn:hover { background: rgba(255, 255, 255, 0.28); }
     .lightbox-nav-btn:active { transform: scale(0.92); }
 
     .lightbox-counter {
@@ -1307,7 +1275,7 @@
     }
 
     /* ========================================================================
-       7. ELEGANT VISUAL DIVIDER & VIDEOS SECTION (Chic Cards + Captions)
+       7. DIVIDER & VIDEOS SECTION
        ======================================================================== */
     .luxury-divider {
       width: min(290px, 72%);
@@ -1324,7 +1292,6 @@
     .luxury-divider svg {
       flex-shrink: 0;
       color: var(--pink-accent-deep);
-      filter: drop-shadow(0 4px 10px rgba(196, 99, 133, 0.28));
     }
 
     .videos-stack {
@@ -1337,21 +1304,11 @@
       padding: 0.72rem 0.72rem 1.05rem;
       border-radius: 26px;
       background: var(--glass-pink-bg-strong);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-pink-border);
+      border: 1.5px solid var(--glass-pink-border);
       box-shadow: var(--glass-pink-shadow);
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
-      transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
-    }
-
-    .video-glass-card:hover {
-      transform: translateY(-3px);
-      box-shadow:
-        0 22px 46px rgba(176, 104, 130, 0.22),
-        0 0 0 1px rgba(212, 120, 153, 0.32);
     }
 
     .video-frame {
@@ -1359,7 +1316,7 @@
       border-radius: 19px;
       overflow: hidden;
       background: #1B1015;
-      border: 1px solid rgba(226, 136, 167, 0.18);
+      border: 1px solid rgba(226, 136, 167, 0.2);
     }
 
     .story-video {
@@ -1404,7 +1361,7 @@
     }
 
     /* ========================================================================
-       7B. FINAL SURPRISE BUTTON ("دوسي") & DEDICATED SECOND PAGE LOVE LETTER
+       7B. FINAL SURPRISE BUTTON & DEDICATED LOVE LETTER PAGE
        ======================================================================== */
     .final-cta-wrap {
       margin-top: 2.35rem;
@@ -1422,19 +1379,15 @@
       min-width: 196px;
       padding: 0.96rem 2.35rem;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 236, 243, 0.86));
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      background: linear-gradient(135deg, #FFFFFF, #FFEAF2);
+      border: 1.5px solid #FFFFFF;
       box-shadow:
         0 18px 40px rgba(176, 104, 130, 0.28),
-        0 4px 12px rgba(196, 99, 133, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+        0 4px 12px rgba(196, 99, 133, 0.16);
       color: #6B2340;
       font-size: 1.12rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
-      transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease), background-color 0.3s ease;
+      transition: transform 0.3s var(--ease);
     }
 
     .final-cta-btn::after {
@@ -1442,23 +1395,13 @@
       position: absolute;
       inset: -6px;
       border-radius: 999px;
-      border: 1.5px solid rgba(212, 120, 153, 0.45);
+      border: 1.5px solid rgba(212, 120, 153, 0.48);
       opacity: 0;
       pointer-events: none;
       animation: finalCtaPulse 2.6s ease-out infinite;
     }
 
-    .final-cta-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow:
-        0 24px 48px rgba(176, 104, 130, 0.34),
-        0 6px 16px rgba(196, 99, 133, 0.22),
-        inset 0 1px 0 #FFFFFF;
-    }
-
-    .final-cta-btn:active {
-      transform: scale(0.95);
-    }
+    .final-cta-btn:active { transform: scale(0.95); }
 
     .final-cta-heart {
       color: var(--pink-accent-deep);
@@ -1523,14 +1466,11 @@
       width: 100%;
       padding: 2.1rem 1.4rem 1.95rem;
       border-radius: 30px;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(26px) saturate(165%);
-      -webkit-backdrop-filter: blur(26px) saturate(165%);
-      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #FFFFFF;
       box-shadow:
         0 28px 66px rgba(176, 104, 130, 0.24),
-        0 4px 16px rgba(196, 99, 133, 0.12),
-        inset 0 1px 0 #FFFFFF;
+        0 4px 16px rgba(196, 99, 133, 0.12);
       text-align: center;
     }
 
@@ -1557,7 +1497,6 @@
       line-height: 1.45;
       color: #6B2340;
       margin-bottom: 1.25rem;
-      text-shadow: 0 4px 16px rgba(255, 255, 255, 0.9);
     }
 
     .final-letter-body {
@@ -1594,7 +1533,6 @@
       font-size: 1.45rem;
       font-weight: 700;
       color: var(--pink-accent-deep);
-      letter-spacing: 0.01em;
     }
 
     .final-back-btn {
@@ -1604,30 +1542,17 @@
       gap: 0.45rem;
       padding: 0.72rem 1.65rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1.5px solid rgba(255, 255, 255, 0.96);
-      box-shadow:
-        0 10px 24px rgba(176, 104, 130, 0.2),
-        0 0 0 1px rgba(212, 120, 153, 0.22);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 10px 24px rgba(176, 104, 130, 0.2);
       color: #6B2340;
       font-size: 0.95rem;
       font-weight: 700;
-      transition: transform 0.24s var(--ease), background-color 0.24s ease;
     }
-
-    .final-back-btn:hover {
-      background: rgba(255, 255, 255, 0.92);
-      transform: translateY(-1px);
-    }
-
-    .final-back-btn:active {
-      transform: scale(0.95);
-    }
+    .final-back-btn:active { transform: scale(0.95); }
 
     /* ========================================================================
-       8. FLOATING CIRCULAR GLASSMORPHISM MUSIC BUTTON
+       8. FLOATING CIRCULAR MUSIC BUTTON
        ======================================================================== */
     .music-fab {
       position: fixed;
@@ -1638,26 +1563,23 @@
       height: 48px;
       border-radius: 50%;
       border: 1px solid rgba(245, 227, 195, 0.42);
-      background: rgba(16, 25, 53, 0.62);
-      backdrop-filter: blur(20px) saturate(165%);
-      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      background: rgba(16, 25, 53, 0.72);
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.40);
       color: var(--gold-light);
       display: grid;
       place-items: center;
-      transition: transform 0.28s var(--ease), border-color 0.28s ease, background-color 0.35s ease, color 0.35s ease;
+      transition: transform 0.28s var(--ease), background-color 0.35s ease, color 0.35s ease;
     }
 
     body.is-pink-theme .music-fab {
-      background: rgba(255, 255, 255, 0.78);
-      border-color: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.9);
+      border-color: #FFFFFF;
       color: var(--pink-accent-deep);
       box-shadow:
-        0 12px 28px rgba(176, 104, 130, 0.26),
+        0 12px 28px rgba(176, 104, 130, 0.28),
         0 0 0 1px rgba(212, 120, 153, 0.28);
     }
 
-    .music-fab:hover { transform: translateY(-2px) scale(1.05); }
     .music-fab:active { transform: scale(0.92); }
 
     .music-fab::after {
@@ -1713,6 +1635,9 @@
   </style>
 </head>
 <body class="is-locked">
+  <!-- FIXED SOFT PINK BACKGROUND LAYER -->
+  <div class="pink-fixed-bg" aria-hidden="true"></div>
+
   <!-- =======================================================================
        1. OPENING SEARCH SCREEN
        ======================================================================= -->
@@ -1980,17 +1905,13 @@
     (function () {
       "use strict";
 
-      /* ====================================================================
-         EDITABLE CONFIGURATION
-         ==================================================================== */
       const CONFIG = {
         password: "Fatma8/12/2002",
         searchSentence: "أجمل وأغلى حاجة في حياتي ❤️",
 
-        // تاريخ بداية العداد (مضبوط على تاريخ قراية الفاتحة 30/5/2026 — لو عندك تاريخ تعارف أقدم عدّل السنة والشهر واليوم هنا)
+        // تاريخ بداية العداد (عدّله هنا لو عايز تاريخ تعارف أقدم)
         relationshipStart: { year: 2026, month: 5, day: 30, hour: 0, minute: 0, second: 0 },
 
-        // خريطة التواريخ المتوصلة تحت العداد:
         milestones: [
           {
             icon: "🎂",
@@ -2018,14 +1939,12 @@
           }
         ],
 
-        // 3 رسائل صغيرة على الكروت اللي بتتقلب:
         messages: [
           "والله العظيم وجودك في حياتي هو أحلى رزق من ربنا ليا، وإنتِ أماني وراحتي وسري ❤️",
           "ضحكتك الحلوة عندي بالدنيا كلها، ويا رب ما تفارقش وشك أبدًا يا روح قلبي 🥰",
           "إنتِ ليا أنا وبس وأنا ليكي إنتِ وبس، وقاعدة على قلبي ومربعة كمان يا فاطمة 🫅🏻😂❤️"
         ],
 
-        // الرسالة الكاملة في الصفحة الأخيرة:
         finalLetter: {
           heading: "لأغلى وأجمل فاطمة في الدنيا ❤️",
           paragraphs: [
@@ -2045,7 +1964,6 @@
           signature: "محمد ❤️ فاطمة"
         },
 
-        // الـ 22 صورة مع جمل حب مصرية تحت كل صورة:
         photos: [
           { url: "https://cdn.rapidfile.cc/FvxFEHd2qN/IMG-20261211-WA0044.jpg", caption: "نن عيوني ♥🙈" },
           { url: "https://cdn.rapidfile.cc/4paU3t0dg6/IMG-20261211-WA0043.jpg", caption: "إنتِ حياتي كلها 😍" },
@@ -2071,7 +1989,6 @@
           { url: "https://cdn.rapidfile.cc/cw6qPvxG1l/IMG-20261211-WA0017.jpg", caption: "بحبك يا كل دنيتي 🌍🫂💍" }
         ],
 
-        // الـ 8 فيديوهات مع جمل حب مصرية تحت كل فيديو:
         videos: [
           { url: "https://cdn.rapidfile.cc/vZIlhSKGEZ/VID-20261211-WA0045.mp4", caption: "أجمل لحظة في يومي وأنا معاكي 🥹❤️" },
           { url: "https://cdn.rapidfile.cc/7w867rk1eL/VID-20261211-WA0042.mp4", caption: "نن عيوني اللي مالية عليا دنيتي ♥🙈" },
@@ -2179,14 +2096,12 @@
       }
 
       function handleVideoPlay(activeVideo) {
-        // Pause any other playing video
         storyVideos.forEach((v) => {
           if (v !== activeVideo && !v.paused) {
             v.pause();
           }
         });
 
-        // If background music is playing, pause it and remember to resume
         if (!bgMusic.paused) {
           musicShouldResumeAfterVideo = true;
           pauseBackgroundMusic();
@@ -2194,7 +2109,6 @@
       }
 
       function handleVideoStop(stoppedVideo) {
-        // Only resume background music if no other video is playing
         if (musicShouldResumeAfterVideo && !anyVideoPlaying(stoppedVideo)) {
           musicShouldResumeAfterVideo = false;
           playBackgroundMusic();
@@ -2204,7 +2118,6 @@
       musicFab.addEventListener("click", () => {
         if (bgMusic.paused) {
           musicShouldResumeAfterVideo = false;
-          // If user manually turns music back on, pause any playing video
           storyVideos.forEach((v) => { if (!v.paused) v.pause(); });
           playBackgroundMusic();
         } else {
@@ -2479,7 +2392,7 @@
       passForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const entered = passInput.value.trim();
-        if (entered === CONFIG.password) {
+        if (entered.toLowerCase() === CONFIG.password.toLowerCase()) {
           passError.textContent = "";
           unlockAndEnterContent();
         } else {
@@ -2502,10 +2415,10 @@
         contentPage.setAttribute("aria-hidden", "false");
         body.classList.remove("is-locked");
         body.classList.add("is-pink-theme");
-        document.documentElement.style.backgroundColor = "#FFF5F8";
-        body.style.backgroundColor = "#FFF5F8";
+        document.documentElement.style.backgroundColor = "#F8D0DF";
+        body.style.backgroundColor = "#F8D0DF";
         const themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) themeMeta.setAttribute("content", "#FFF5F8");
+        if (themeMeta) themeMeta.setAttribute("content", "#FCE4EC");
 
         requestAnimationFrame(() => {
           contentPage.classList.add("is-visible");
@@ -2629,6 +2542,7 @@
                     <path d="M12 8h3.5a2.5 2.5 0 0 0 0-5C13.2 3 12 8 12 8z"></path>
                   </svg>
                 </span>
+                <span class="flip-hint">دوسي عشان تفتحيها 💌</span>
               </span>
               <span class="flip-face flip-face--back">
                 <span class="flip-message-text">${msg}</span>
@@ -2742,7 +2656,7 @@
         const frag = document.createDocumentFragment();
         storyVideos = [];
 
-        CONFIG.videos.forEach((item, index) => {
+        CONFIG.videos.forEach((item) => {
           const card = document.createElement("figure");
           card.className = "video-glass-card reveal";
 
@@ -2815,8 +2729,8 @@
         if (!finalLetterCanvas) return;
         const ctx = finalLetterCanvas.getContext("2d");
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        let w = window.innerWidth;
-        let h = window.innerHeight;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
         finalLetterCanvas.width = Math.floor(w * dpr);
         finalLetterCanvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2915,7 +2829,7 @@
               }
             });
           },
-          { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+          { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
         );
         targets.forEach((el) => observer.observe(el));
       }
